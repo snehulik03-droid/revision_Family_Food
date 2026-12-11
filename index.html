@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Food & Family – English practice</title>
+<style>
+:root{--navy:#1f3a5f;--sky:#dceefa;--sky2:#8ec5e8;--orange:#f28c38;--peach:#fff1e4;--ink:#1e2a38;--muted:#5b6b7c;--ok:#2e9e6a;--bad:#d64545;--card:#fff;--bg:#f4f8fc}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#1f3a5f,#2c5a8a);color:#fff;padding:28px 20px 70px;text-align:center}
+header h1{margin:0;font-family:Cambria,Georgia,serif;font-size:clamp(28px,5vw,44px)}
+header p{margin:8px 0 0;color:#cfe6f7;font-size:18px}
+.stars{display:inline-block;margin-top:14px;background:rgba(255,255,255,.15);padding:8px 18px;border-radius:30px;font-weight:700;font-size:18px}
+nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:-42px auto 0;max-width:900px;padding:0 12px;position:relative}
+nav button{border:0;background:#fff;color:var(--navy);font-size:17px;font-weight:700;padding:14px 22px;border-radius:16px;box-shadow:0 4px 14px #1f3a5f22;cursor:pointer;transition:.2s}
+nav button.active,nav button:hover{background:var(--orange);color:#fff;transform:translateY(-2px)}
+main{max-width:980px;margin:24px auto 60px;padding:0 14px}
+.tab{display:none}.tab.active{display:block;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.card{background:var(--card);border-radius:22px;padding:22px;margin-bottom:22px;box-shadow:0 4px 18px #1f3a5f14}
+.card h2{margin:0 0 4px;font-family:Cambria,Georgia,serif;color:var(--navy);font-size:26px}
+.hint{color:var(--muted);margin:0 0 16px}
+.btn{border:0;border-radius:12px;padding:11px 18px;font-size:16px;font-weight:700;cursor:pointer;background:var(--navy);color:#fff;margin:4px}
+.btn.alt{background:var(--orange)}.btn.light{background:var(--sky);color:var(--navy)}
+.btn:hover{filter:brightness(1.1)}
+.feedback{min-height:28px;font-weight:700;font-size:18px;margin-top:10px}
+.good{color:var(--ok)}.badtxt{color:var(--bad)}
+.chip{display:inline-block;padding:9px 15px;margin:5px;border-radius:30px;background:var(--peach);color:#8a4a12;font-weight:700;cursor:grab;user-select:none;border:2px solid transparent;font-size:16px}
+.chip.sel{border-color:var(--orange);background:var(--orange);color:#fff}
+.chip.used{opacity:.3;pointer-events:none}
+/* tree */
+.tree{display:grid;gap:14px;justify-items:center}
+.gen{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;position:relative}
+.couple{display:flex;gap:6px;padding:8px;border-radius:20px;background:#f3f7fb;border:2px dashed #c9d6e3}
+.person{width:118px;text-align:center;background:#fff;border-radius:18px;padding:8px 4px;box-shadow:0 2px 8px #1f3a5f18}
+.person .face{font-size:40px;line-height:1.1}
+.person .name{font-weight:700;color:var(--navy)}
+.person.me{background:var(--navy);color:#fff}.person.me .name{color:#fff}
+.slot{margin-top:6px;min-height:34px;border:2px dashed var(--sky2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--navy);cursor:pointer;padding:2px}
+.slot.filled{border-style:solid;background:var(--peach)}
+.slot.ok{background:#d9f3e6;border-color:var(--ok)}.slot.no{background:#fde2e2;border-color:var(--bad)}
+.arrow{font-size:22px;color:var(--sky2)}
+/* quiz */
+.q{font-size:22px;font-weight:700;color:var(--navy);margin:8px 0 14px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{flex:1 1 150px;padding:14px;border-radius:14px;border:2px solid var(--sky);background:#fff;font-size:18px;font-weight:700;color:var(--navy);cursor:pointer}
+.opt:hover{background:var(--sky)}.opt.right{background:#d9f3e6;border-color:var(--ok)}.opt.wrong{background:#fde2e2;border-color:var(--bad)}
+.progress{height:10px;background:var(--sky);border-radius:10px;overflow:hidden;margin:10px 0}
+.progress div{height:100%;background:var(--orange);width:0;transition:.4s}
+/* flip */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.flip{perspective:600px;height:110px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:.5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;font-weight:700;font-size:20px}
+.flip .f{background:var(--sky);color:var(--navy)}.flip .b{background:var(--orange);color:#fff;transform:rotateY(180deg)}
+.flip small{font-size:12px;font-weight:400;opacity:.8}
+/* memory */
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:620px;margin:auto}
+.mcard{aspect-ratio:1/0.8;border-radius:16px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:clamp(14px,3vw,22px);font-weight:700;cursor:pointer;transition:.3s;text-align:center;padding:4px}
+.mcard.open{background:var(--sky);color:var(--navy)}
+.mcard.done{background:#d9f3e6;color:var(--ok);cursor:default}
+.mcard .em{font-size:clamp(30px,6vw,46px)}
+/* like tray */
+.foods{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.food{background:#fff;border:2px solid var(--sky);border-radius:14px;padding:8px 12px;cursor:pointer;font-size:17px;font-weight:700}
+.food span{font-size:26px;vertical-align:middle;margin-right:4px}
+.baskets{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.basket{border-radius:18px;padding:12px;min-height:120px}
+.basket h3{margin:0 0 6px}
+.like{background:#e4f6ec}.dislike{background:#fde9e3}
+.out{background:var(--peach);border-radius:14px;padding:14px;font-size:18px;line-height:1.7;margin-top:12px}
+/* spell */
+.bigemoji{font-size:80px;text-align:center}
+.letters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.letter{width:46px;height:46px;border-radius:12px;border:0;background:var(--sky);color:var(--navy);font-size:22px;font-weight:800;cursor:pointer}
+.letter:disabled{opacity:.25}
+.answerline{display:flex;gap:6px;justify-content:center;min-height:52px;flex-wrap:wrap}
+.answerline span{width:42px;height:48px;border-bottom:4px solid var(--navy);font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center;color:var(--navy)}
+/* crossword */
+.cwwrap{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+.cw{display:grid;gap:2px;background:transparent}
+.cell{width:clamp(24px,6.2vw,36px);height:clamp(24px,6.2vw,36px);position:relative}
+.cell.on{background:#fff;border:2px solid var(--navy);border-radius:4px}
+.cell input{width:100%;height:100%;border:0;text-align:center;font-size:clamp(14px,3.5vw,20px);font-weight:800;text-transform:uppercase;background:transparent;color:var(--navy);padding:0}
+.cell input:focus{outline:none;background:#fff3c4}
+.cell .n{position:absolute;top:0;left:2px;font-size:9px;font-weight:700;color:var(--orange);pointer-events:none}
+.cell.ok{background:#d9f3e6}.cell.no{background:#fde2e2}
+.clues{flex:1 1 260px}
+.clues h3{color:var(--orange);margin:6px 0}
+.clues li{margin:6px 0;font-size:17px;list-style:none}
+.clues ol{padding:0;margin:0}
+/* builder */
+.target{min-height:56px;border:2px dashed var(--sky2);border-radius:14px;padding:6px;display:flex;flex-wrap:wrap;align-items:center}
+.tile{display:inline-block;background:var(--navy);color:#fff;padding:10px 14px;border-radius:12px;margin:4px;font-weight:700;font-size:18px;cursor:pointer}
+.tile.inbox{background:var(--orange)}
+.pool{min-height:56px;margin:12px 0}
+/* chat */
+.chat{background:#eef5fb;border-radius:18px;padding:14px;max-height:420px;overflow:auto}
+.bub{max-width:78%;padding:10px 14px;border-radius:16px;margin:8px 0;font-size:17px;animation:fade .3s}
+.bub.them{background:#fff;border-top-left-radius:4px}
+.bub.me{background:var(--orange);color:#fff;margin-left:auto;border-top-right-radius:4px}
+.who{font-size:12px;color:var(--muted);font-weight:700}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ddz{display:flex;gap:16px;justify-content:center;margin-top:14px}
+.ddz .btn{font-size:24px;padding:16px 36px}
+.streak{text-align:center;font-weight:700;color:var(--orange)}
+.speak{border:0;background:none;cursor:pointer;font-size:18px}
+footer{text-align:center;color:var(--muted);padding:20px}
+@media(max-width:600px){.person{width:94px}.person .face{font-size:30px}.baskets{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🍳 Food & Family 👨‍👩‍👧</h1>
+  <p>English practice • Beginner • Units 4A–5B</p>
+  <div class="stars">⭐ <span id="stars">0</span> stars</div>
+</header>
+<nav>
+  <button class="active" data-tab="family">👪 Family</button>
+  <button data-tab="food">🍎 Food</button>
+  <button data-tab="cross">🧩 Crosswords</button>
+  <button data-tab="grammar">✏️ Grammar</button>
+</nav>
+<main>
+
+<!-- FAMILY -->
+<section class="tab active" id="family">
+  <div class="card">
+    <h2>🌳 Kate's family tree</h2>
+    <p class="hint">I'm <b>Kate</b>. Who are these people? Click a word, then click the box under the person (or drag the word).</p>
+    <div id="bank"></div>
+    <div class="tree" id="tree"></div>
+    <div style="text-align:center;margin-top:12px">
+      <button class="btn alt" id="treeCheck">✔ Check</button>
+      <button class="btn light" id="treeReset">↺ Try again</button>
+    </div>
+    <div class="feedback" id="treeFb" style="text-align:center"></div>
+  </div>
+
+  <div class="card">
+    <h2>🔎 Whose is it? (possessive 's)</h2>
+    <p class="hint">Look at the tree and choose the right word.</p>
+    <div class="progress"><div id="famBar"></div></div>
+    <div class="q" id="famQ"></div>
+    <div class="opts" id="famOpts"></div>
+    <div class="feedback" id="famFb"></div>
+  </div>
+
+  <div class="card">
+    <h2>🔄 One → two (plurals)</h2>
+    <p class="hint">Say the plural, then click the card to check. Click 🔊 to listen.</p>
+    <div class="flips" id="flips"></div>
+  </div>
+
+  <div class="card">
+    <h2>💬 my, your, his, her…</h2>
+    <p class="hint">Choose the right word.</p>
+    <div class="progress"><div id="posBar"></div></div>
+    <div class="q" id="posQ"></div>
+    <div class="opts" id="posOpts"></div>
+    <div class="feedback" id="posFb"></div>
+  </div>
+</section>
+
+<!-- FOOD -->
+<section class="tab" id="food">
+  <div class="card">
+    <h2>🃏 Food memory game</h2>
+    <p class="hint">Find pairs: picture + word. <span id="memInfo"></span></p>
+    <div class="memory" id="memory"></div>
+    <div style="text-align:center"><button class="btn light" id="memNew">↺ New game</button></div>
+    <div class="feedback" id="memFb" style="text-align:center"></div>
+  </div>
+
+  <div class="card">
+    <h2>😋 What do YOU like?</h2>
+    <p class="hint">Click food to move it: 1st click = I like ✓, 2nd click = I don't like ✗, 3rd click = back. Then read your sentences aloud!</p>
+    <div class="foods" id="foodPool"></div>
+    <div class="baskets">
+      <div class="basket like"><h3>✓ I like…</h3><div class="foods" id="likeBox"></div></div>
+      <div class="basket dislike"><h3>✗ I don't like…</h3><div class="foods" id="dislikeBox"></div></div>
+    </div>
+    <div class="out" id="likeOut">Your sentences will appear here.</div>
+  </div>
+
+  <div class="card">
+    <h2>🔤 Spell it!</h2>
+    <p class="hint">What is it? Click the letters in the right order.</p>
+    <div class="bigemoji" id="spEmoji"></div>
+    <div class="answerline" id="spLine"></div>
+    <div class="letters" id="spLetters"></div>
+    <div style="text-align:center"><button class="btn light" id="spUndo">⌫ Undo</button><button class="btn light" id="spHint">💡 Hint</button><button class="btn" id="spNext">Next →</button></div>
+    <div class="feedback" id="spFb" style="text-align:center"></div>
+  </div>
+
+  <div class="card">
+    <h2>🍽️ Breakfast, lunch or dinner?</h2>
+    <p class="hint">Typical meal words – choose the right one.</p>
+    <div class="progress"><div id="mealBar"></div></div>
+    <div class="q" id="mealQ"></div>
+    <div class="opts" id="mealOpts"></div>
+    <div class="feedback" id="mealFb"></div>
+  </div>
+</section>
+
+<!-- CROSSWORDS -->
+<section class="tab" id="cross">
+  <div class="card">
+    <h2>🧩 Crossword: Family</h2>
+    <p class="hint">Write the English words. Use the arrow keys to move.</p>
+    <div class="cwwrap"><div class="cw" id="cwFamily"></div><div class="clues" id="clFamily"></div></div>
+    <button class="btn alt" data-cwcheck="family">✔ Check</button><button class="btn light" data-cwhint="family">💡 Show one letter</button>
+    <div class="feedback" id="fbFamily"></div>
+  </div>
+  <div class="card">
+    <h2>🧩 Crossword: Food & drink</h2>
+    <p class="hint">Write the English words.</p>
+    <div class="cwwrap"><div class="cw" id="cwFood"></div><div class="clues" id="clFood"></div></div>
+    <button class="btn alt" data-cwcheck="food">✔ Check</button><button class="btn light" data-cwhint="food">💡 Show one letter</button>
+    <div class="feedback" id="fbFood"></div>
+  </div>
+</section>
+
+<!-- GRAMMAR -->
+<section class="tab" id="grammar">
+  <div class="card">
+    <h2>⚡ Do or don't?</h2>
+    <p class="hint">Quick! Choose the right word. Keep your streak going.</p>
+    <div class="streak">🔥 Streak: <span id="streak">0</span> &nbsp; Best: <span id="best">0</span></div>
+    <div class="q" id="ddQ" style="text-align:center;font-size:26px"></div>
+    <div class="ddz"><button class="btn" data-dd="Do">Do</button><button class="btn alt" data-dd="don't">don't</button><button class="btn light" data-dd="do">do</button></div>
+    <div class="feedback" id="ddFb" style="text-align:center"></div>
+  </div>
+
+  <div class="card">
+    <h2>🧱 Build the sentence</h2>
+    <p class="hint">Click the words in the right order. Click a word in the box to send it back.</p>
+    <div class="progress"><div id="sbBar"></div></div>
+    <p id="sbCz" class="hint" style="font-size:18px"></p>
+    <div class="target" id="sbTarget"></div>
+    <div class="pool" id="sbPool"></div>
+    <button class="btn alt" id="sbCheck">✔ Check</button><button class="btn light" id="sbNext">Next →</button>
+    <div class="feedback" id="sbFb"></div>
+  </div>
+
+  <div class="card">
+    <h2>✈️ Chat on the plane</h2>
+    <p class="hint">You are the passenger. Choose the correct answer to continue the conversation.</p>
+    <div class="chat" id="chat"></div>
+    <div class="opts" id="chatOpts" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card">
+    <h2>➕➖❓ Present simple: + / − / ?</h2>
+    <p class="hint">Change the sentence. Type your answer and press Enter.</p>
+    <div class="progress"><div id="trBar"></div></div>
+    <div class="q" id="trQ"></div>
+    <input id="trIn" style="width:100%;font-size:20px;padding:12px;border-radius:12px;border:2px solid var(--sky2)" autocomplete="off">
+    <div><button class="btn alt" id="trCheck">✔ Check</button><button class="btn light" id="trShow">👀 Show answer</button><button class="btn" id="trNext">Next →</button></div>
+    <div class="feedback" id="trFb"></div>
+  </div>
+
+  <div class="card">
+    <h2>⭐ Bonus: he / she / it</h2>
+    <p class="hint">Kate talks about her family. Choose the right form.</p>
+    <div class="progress"><div id="hsBar"></div></div>
+    <div class="q" id="hsQ"></div>
+    <div class="opts" id="hsOpts"></div>
+    <div class="feedback" id="hsFb"></div>
+  </div>
+</section>
+</main>
+<footer>Made for my English lessons 💙 Practise a little every day!</footer>
+
+<script>
+const CW = {"family": {"h": 12, "w": 12, "p": [["DAUGHTER", 6, 4, "A"], ["FATHER", 4, 9, "D"], ["SISTER", 9, 4, "A"], ["WIFE", 8, 5, "D"], ["HUSBAND", 0, 4, "D"], ["BROTHER", 11, 0, "A"], ["SON", 2, 4, "A"], ["MOTHER", 6, 1, "D"], ["PARENTS", 4, 11, "D"], ["CHILDREN", 0, 3, "A"]]}, "food": {"h": 11, "w": 13, "p": [["BREAKFAST", 7, 4, "A"], ["FISH", 7, 9, "D"], ["MEAT", 4, 12, "D"], ["CHOCOLATE", 1, 7, "D"], ["ORANGE", 5, 7, "A"], ["POTATOES", 3, 2, "A"], ["SALAD", 0, 5, "D"], ["RICE", 7, 5, "D"], ["CHEESE", 9, 5, "A"], ["PASTA", 1, 9, "D"], ["EGGS", 0, 2, "A"], ["COFFEE", 10, 0, "A"]]}};
+const $ = id => document.getElementById(id);
+let stars = 0;
+function star(n = 1) { stars += n; $('stars').textContent = stars; }
+function say(t) { try { const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const norm = s => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[.?!,]/g, '').replace(/\s+/g, ' ').trim();
+
+// tabs
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); $(b.dataset.tab).classList.add('active');
+}));
+
+// generic multiple-choice quiz
+function quiz(prefix, items) {
+  let i = 0, score = 0, order = shuffle(items);
+  function render() {
+    $(prefix + 'Bar').style.width = (i / order.length * 100) + '%';
+    $(prefix + 'Fb').textContent = '';
+    if (i >= order.length) {
+      $(prefix + 'Q').textContent = `🎉 Finished! ${score} / ${order.length}`;
+      const o = $(prefix + 'Opts'); o.innerHTML = '';
+      const b = document.createElement('button'); b.className = 'btn alt'; b.textContent = '↺ Again';
+      b.onclick = () => { i = 0; score = 0; order = shuffle(items); render(); }; o.append(b); return;
+    }
+    const it = order[i]; $(prefix + 'Q').textContent = it.q;
+    const o = $(prefix + 'Opts'); o.innerHTML = ''; let done = false;
+    shuffle(it.o).forEach(t => {
+      const b = document.createElement('button'); b.className = 'opt'; b.textContent = t;
+      b.onclick = () => {
+        if (done) return;
+        if (t === it.a) {
+          done = true; b.classList.add('right'); $(prefix + 'Fb').innerHTML = '<span class="good">✅ ' + (it.full || 'Great!') + '</span>';
+          score++; star(); say(it.full || t); setTimeout(() => { i++; render(); }, 1300);
+        } else { b.classList.add('wrong', 'shake'); $(prefix + 'Fb').innerHTML = '<span class="badtxt">Try again 🙂</span>'; }
+      };
+      o.append(b);
+    });
+  }
+  render();
+}
+
+/* ===== FAMILY TREE ===== */
+const people = {
+  jack: ['👴', 'Jack', 'grandfather'], nancy: ['👵', 'Nancy', 'grandmother'],
+  george: ['👨‍🦳', 'George', 'father'], barbara: ['👩‍🦳', 'Barbara', 'mother'],
+  rob: ['🧔', 'Rob', 'brother'], kate: ['🙋‍♀️', 'Kate', 'ME'], peter: ['👨', 'Peter', 'husband'], lucy: ['👩', 'Lucy', 'sister'],
+  james: ['👦', 'James', 'son'], lily: ['👧', 'Lily', 'daughter']
+};
+const rowsT = [[['jack', 'nancy']], [['george', 'barbara']], [['rob'], ['kate', 'peter'], ['lucy']], [['james', 'lily']]];
+let selected = null;
+function buildTree() {
+  const tree = $('tree'); tree.innerHTML = ''; $('treeFb').textContent = '';
+  rowsT.forEach((row, ri) => {
+    if (ri) { const a = document.createElement('div'); a.className = 'arrow'; a.textContent = '⬇'; tree.append(a); }
+    const g = document.createElement('div'); g.className = 'gen';
+    row.forEach(grp => {
+      const c = document.createElement('div'); c.className = grp.length > 1 ? 'couple' : '';
+      grp.forEach(k => {
+        const p = people[k], d = document.createElement('div');
+        d.className = 'person' + (k === 'kate' ? ' me' : '');
+        d.innerHTML = `<div class="face">${p[0]}</div><div class="name">${p[1]}</div>`;
+        if (k === 'kate') { d.innerHTML += '<div class="slot filled" style="background:#f28c38;color:#fff;border-color:#f28c38">ME</div>'; }
+        else {
+          const s = document.createElement('div'); s.className = 'slot'; s.dataset.ans = p[2]; s.textContent = '?';
+          s.addEventListener('click', () => place(s));
+          s.addEventListener('dragover', e => e.preventDefault());
+          s.addEventListener('drop', e => { e.preventDefault(); const ch = document.querySelector(`.chip[data-w="${e.dataTransfer.getData('text')}"]`); if (ch) { selected = ch; place(s); } });
+          d.append(s);
+        }
+        c.append(d);
+      });
+      g.append(c);
+    });
+    tree.append(g);
+  });
+  const bank = $('bank'); bank.innerHTML = ''; bank.style.textAlign = 'center'; bank.style.marginBottom = '14px';
+  shuffle(Object.values(people).map(p => p[2]).filter(x => x !== 'ME')).forEach(w => {
+    const c = document.createElement('span'); c.className = 'chip'; c.textContent = w; c.dataset.w = w; c.draggable = true;
+    c.addEventListener('click', () => { document.querySelectorAll('.chip').forEach(x => x.classList.remove('sel')); selected = c; c.classList.add('sel'); say(w); });
+    c.addEventListener('dragstart', e => e.dataTransfer.setData('text', w));
+    bank.append(c);
+  });
+}
+function place(slot) {
+  if (slot.dataset.w) { // send back
+    const old = document.querySelector(`.chip[data-w="${slot.dataset.w}"]`); if (old) old.classList.remove('used');
+    slot.dataset.w = ''; slot.textContent = '?'; slot.className = 'slot';
+  }
+  if (!selected) return;
+  slot.dataset.w = selected.dataset.w; slot.textContent = selected.dataset.w; slot.className = 'slot filled';
+  selected.classList.add('used'); selected.classList.remove('sel'); selected = null;
+}
+$('treeCheck').onclick = () => {
+  let ok = 0, all = 0;
+  document.querySelectorAll('#tree .slot[data-ans]').forEach(s => { all++; s.classList.remove('ok', 'no'); if (s.dataset.w) s.classList.add(s.dataset.w === s.dataset.ans ? 'ok' : 'no'); if (s.dataset.w === s.dataset.ans) ok++; });
+  $('treeFb').innerHTML = ok === all ? '<span class="good">🎉 Perfect! You know the whole family!</span>' : `<span class="badtxt">${ok} / ${all} correct – click a red box to change it.</span>`;
+  if (ok === all) star(3);
+};
+$('treeReset').onclick = buildTree;
+buildTree();
+
+quiz('fam', [
+  { q: 'Peter is Kate\'s …', a: 'husband', o: ['husband', 'brother', 'son'], full: 'Peter is Kate\'s husband.' },
+  { q: 'Lily is Kate\'s …', a: 'daughter', o: ['daughter', 'sister', 'mother'], full: 'Lily is Kate\'s daughter.' },
+  { q: 'Kate is Rob\'s …', a: 'sister', o: ['sister', 'brother', 'wife'], full: 'Kate is Rob\'s sister.' },
+  { q: 'George and Barbara are Kate\'s …', a: 'parents', o: ['parents', 'children', 'grandparents'], full: 'George and Barbara are Kate\'s parents.' },
+  { q: 'Jack is Kate\'s …', a: 'grandfather', o: ['grandfather', 'father', 'brother'], full: 'Jack is Kate\'s grandfather.' },
+  { q: 'George is James\'s …', a: 'grandfather', o: ['grandfather', 'father', 'uncle'], full: 'George is James\'s grandfather.' },
+  { q: 'James and Lily are Kate\'s …', a: 'children', o: ['children', 'parents', 'sisters'], full: 'James and Lily are Kate\'s children.' },
+  { q: 'Kate is Peter\'s …', a: 'wife', o: ['wife', 'husband', 'daughter'], full: 'Kate is Peter\'s wife.' },
+  { q: 'Barbara is Lucy\'s …', a: 'mother', o: ['mother', 'sister', 'daughter'], full: 'Barbara is Lucy\'s mother.' },
+  { q: 'James is Lily\'s …', a: 'brother', o: ['brother', 'son', 'husband'], full: 'James is Lily\'s brother.' }
+]);
+
+[['👦', 'boy', 'boys'], ['👧', 'girl', 'girls'], ['👨', 'man', 'men'], ['👩', 'woman', 'women'], ['🧒', 'child', 'children'], ['🧑', 'person', 'people'], ['👰', 'wife', 'wives'], ['🤝', 'friend', 'friends']].forEach(([e, s, p]) => {
+  const f = document.createElement('div'); f.className = 'flip';
+  f.innerHTML = `<div class="in"><div class="f"><div style="font-size:30px">${e}</div>one ${s}<small>click → two?</small></div><div class="b"><div style="font-size:30px">${e}${e}</div>two ${p}</div></div>`;
+  f.onclick = () => { f.classList.toggle('on'); if (f.classList.contains('on')) say('one ' + s + ', two ' + p); };
+  $('flips').append(f);
+});
+
+quiz('pos', [
+  { q: 'I have a sister. … name is Anna.', a: 'Her', o: ['Her', 'His', 'My'] },
+  { q: 'This is my brother. … name is Tom.', a: 'His', o: ['His', 'Her', 'Its'] },
+  { q: 'We live in Prague. … flat is small.', a: 'Our', o: ['Our', 'Their', 'We'] },
+  { q: 'Hello! What\'s … name?', a: 'your', o: ['your', 'you', 'you\'re'] },
+  { q: 'My parents are in London. … hotel is nice.', a: 'Their', o: ['Their', 'They', 'There'] },
+  { q: 'I love … family.', a: 'my', o: ['my', 'I', 'me'] },
+  { q: 'Look at the cat! … eyes are green.', a: 'Its', o: ['Its', 'It\'s', 'His'] }
+]);
+
+/* ===== FOOD ===== */
+const FOODS = [['🍞', 'bread'], ['🧀', 'cheese'], ['🥚', 'eggs'], ['🐟', 'fish'], ['🥩', 'meat'], ['🍝', 'pasta'], ['🍚', 'rice'], ['☕', 'coffee'], ['🍵', 'tea'], ['🍊', 'oranges'], ['🥗', 'salad'], ['🥔', 'potatoes'], ['🍫', 'chocolate'], ['🥛', 'milk'], ['🍎', 'apples'], ['🥕', 'vegetables'], ['🧃', 'orange juice'], ['🥣', 'cereal'], ['🍌', 'bananas'], ['🥪', 'sandwiches'], ['🍷', 'wine'], ['💧', 'water'], ['🍬', 'sugar'], ['🥓', 'sausages']];
+
+// memory
+let mOpen = [], mMoves = 0, mDone = 0;
+function memory() {
+  const m = $('memory'); m.innerHTML = ''; mOpen = []; mMoves = 0; mDone = 0; $('memFb').textContent = ''; $('memInfo').textContent = 'Moves: 0';
+  const pick = shuffle(FOODS).slice(0, 8), cards = [];
+  pick.forEach(([e, w]) => { cards.push({ k: w, html: `<span class="em">${e}</span>` }); cards.push({ k: w, html: w }); });
+  shuffle(cards).forEach(c => {
+    const d = document.createElement('div'); d.className = 'mcard'; d.textContent = '?'; d.dataset.k = c.k;
+    d.onclick = () => {
+      if (d.classList.contains('open') || d.classList.contains('done') || mOpen.length === 2) return;
+      d.classList.add('open'); d.innerHTML = c.html; mOpen.push(d); if (!c.html.includes('em')) say(c.k);
+      if (mOpen.length === 2) {
+        mMoves++; $('memInfo').textContent = 'Moves: ' + mMoves;
+        const [a, b] = mOpen;
+        if (a.dataset.k === b.dataset.k) { setTimeout(() => { a.classList.add('done'); b.classList.add('done'); mOpen = []; mDone++; say(a.dataset.k); if (mDone === 8) { $('memFb').innerHTML = `<span class="good">🎉 Well done! ${mMoves} moves.</span>`; star(3); } }, 400); }
+        else setTimeout(() => { a.classList.remove('open'); b.classList.remove('open'); a.textContent = '?'; b.textContent = '?'; mOpen = []; }, 1000);
+      }
+    };
+    m.append(d);
+  });
+}
+$('memNew').onclick = memory; memory();
+
+// like / don't like
+const likeState = {};
+function likeRender() {
+  ['foodPool', 'likeBox', 'dislikeBox'].forEach(id => $(id).innerHTML = '');
+  FOODS.slice(0, 18).forEach(([e, w]) => {
+    const b = document.createElement('button'); b.className = 'food'; b.innerHTML = `<span>${e}</span>${w}`;
+    b.onclick = () => { likeState[w] = ((likeState[w] || 0) + 1) % 3; likeRender(); };
+    $(['foodPool', 'likeBox', 'dislikeBox'][likeState[w] || 0]).append(b);
+  });
+  const L = Object.keys(likeState).filter(k => likeState[k] === 1), D = Object.keys(likeState).filter(k => likeState[k] === 2);
+  const list = a => a.length === 1 ? a[0] : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  let t = '';
+  if (L.length) t += `🗣️ <b>I like ${list(L)}.</b><br>`;
+  if (D.length) t += `🗣️ <b>I don't like ${list(D)}.</b><br>`;
+  if (L.length) t += `❓ Ask me: <i>Do you like ${L[0]}?</i> → Yes, I do. 😊<br>`;
+  if (D.length) t += `❓ <i>Do you like ${D[0]}?</i> → No, I don't. 🙁`;
+  $('likeOut').innerHTML = t || 'Your sentences will appear here.';
+}
+likeRender();
+
+// spell
+let spWord = '', spTyped = [], spOrder = shuffle(FOODS.filter(f => !f[1].includes(' ') && f[1].length <= 9)), spI = 0;
+function spRender() {
+  const [e, w] = spOrder[spI % spOrder.length]; spWord = w; spTyped = [];
+  $('spEmoji').textContent = e; $('spFb').textContent = '';
+  const L = $('spLetters'); L.innerHTML = '';
+  shuffle(w.split('').map((ch, i) => ({ ch, i }))).forEach(o => {
+    const b = document.createElement('button'); b.className = 'letter'; b.textContent = o.ch;
+    b.onclick = () => { spTyped.push(b); b.disabled = true; spLine(); };
+    L.append(b);
+  });
+  spLine();
+}
+function spLine() {
+  const line = $('spLine'); line.innerHTML = '';
+  for (let i = 0; i < spWord.length; i++) { const s = document.createElement('span'); s.textContent = spTyped[i] ? spTyped[i].textContent : ''; line.append(s); }
+  if (spTyped.length === spWord.length) {
+    const t = spTyped.map(b => b.textContent).join('');
+    if (t === spWord) { $('spFb').innerHTML = '<span class="good">✅ ' + spWord + '!</span>'; say(spWord); star(); setTimeout(() => { spI++; spRender(); }, 1300); }
+    else { $('spFb').innerHTML = '<span class="badtxt">Not quite – press Undo 🙂</span>'; line.classList.add('shake'); setTimeout(() => line.classList.remove('shake'), 400); }
+  }
+}
+$('spUndo').onclick = () => { const b = spTyped.pop(); if (b) b.disabled = false; spLine(); $('spFb').textContent = ''; };
+$('spHint').onclick = () => { $('spFb').innerHTML = `💡 It starts with <b>${spWord[0].toUpperCase()}</b> and has ${spWord.length} letters.`; say(spWord); };
+$('spNext').onclick = () => { spI++; spRender(); };
+spRender();
+
+quiz('meal', [
+  { q: '🌅 In the morning I have …', a: 'breakfast', o: ['breakfast', 'dinner', 'lunch'], full: 'In the morning I have breakfast.' },
+  { q: '🕛 At 12 o\'clock I have …', a: 'lunch', o: ['lunch', 'breakfast', 'dinner'], full: 'At twelve o\'clock I have lunch.' },
+  { q: '🌙 In the evening I have …', a: 'dinner', o: ['dinner', 'breakfast', 'lunch'], full: 'In the evening I have dinner.' },
+  { q: '☕ I drink … in the morning.', a: 'coffee', o: ['coffee', 'bread', 'cheese'], full: 'I drink coffee in the morning.' },
+  { q: '🍞 I eat … with butter.', a: 'bread', o: ['bread', 'tea', 'water'], full: 'I eat bread with butter.' },
+  { q: '🧃 Orange …', a: 'juice', o: ['juice', 'cake', 'meat'], full: 'Orange juice.' },
+  { q: '🍳 Eggs and … for breakfast.', a: 'sausages', o: ['sausages', 'wine', 'tea'], full: 'Eggs and sausages for breakfast.' },
+  { q: '🥗 I\'m a vegetarian. I don\'t eat …', a: 'meat', o: ['meat', 'salad', 'vegetables'], full: 'I\'m a vegetarian. I don\'t eat meat.' }
+]);
+
+/* ===== CROSSWORDS ===== */
+const CLUES = {
+  family: { MOTHER: '👩 matka', FATHER: '👨 otec', SISTER: '👧 sestra', BROTHER: '👦 bratr', DAUGHTER: '👧 dcera', HUSBAND: '🤵 manžel', WIFE: '👰 manželka', SON: '👦 syn', PARENTS: '👫 rodiče', CHILDREN: '🧒🧒 děti' },
+  food: { BREAKFAST: '🌅 snídaně', CHEESE: '🧀 sýr', EGGS: '🥚 vejce', FISH: '🐟 ryba', MEAT: '🥩 maso', PASTA: '🍝 těstoviny', RICE: '🍚 rýže', COFFEE: '☕ káva', ORANGE: '🍊 pomeranč', SALAD: '🥗 salát', POTATOES: '🥔 brambory', CHOCOLATE: '🍫 čokoláda' }
+};
+const cwCells = {};
+function buildCW(key, gridId, clueId) {
+  const d = CW[key], cells = {}, grid = $(gridId);
+  grid.style.gridTemplateColumns = `repeat(${d.w}, auto)`;
+  const starts = {}; let n = 0;
+  const pl = d.p.slice().sort((a, b) => a[1] - b[1] || a[2] - b[2]);
+  pl.forEach(([w, r, c, dir]) => { const k = r + ',' + c; if (!starts[k]) starts[k] = ++n; });
+  pl.forEach(([w, r, c, dir]) => { for (let i = 0; i < w.length; i++) { const rr = dir === 'A' ? r : r + i, cc = dir === 'A' ? c + i : c; cells[rr + ',' + cc] = w[i]; } });
+  for (let r = 0; r < d.h; r++) for (let c = 0; c < d.w; c++) {
+    const div = document.createElement('div'); div.className = 'cell'; const k = r + ',' + c;
+    if (cells[k]) {
+      div.classList.add('on');
+      if (starts[k]) div.innerHTML = `<span class="n">${starts[k]}</span>`;
+      const inp = document.createElement('input'); inp.maxLength = 1; inp.dataset.k = k; inp.dataset.a = cells[k];
+      inp.setAttribute('aria-label', 'letter');
+      inp.addEventListener('input', () => { inp.value = inp.value.toUpperCase(); div.classList.remove('ok', 'no'); if (inp.value) move(r, c, inp._dir || 'A', 1); });
+      inp.addEventListener('keydown', e => {
+        const m = { ArrowRight: [0, 1, 'A'], ArrowLeft: [0, -1, 'A'], ArrowDown: [1, 0, 'D'], ArrowUp: [-1, 0, 'D'] }[e.key];
+        if (m) { e.preventDefault(); focus(r + m[0], c + m[1], m[2]); }
+        if (e.key === 'Backspace' && !inp.value) { e.preventDefault(); move(r, c, inp._dir || 'A', -1); }
+      });
+      inp.addEventListener('focus', () => { if (!inp._dir) { inp._dir = cells[r + ',' + (c + 1)] || cells[r + ',' + (c - 1)] ? 'A' : 'D'; } });
+      div.append(inp);
+    }
+    grid.append(div);
+  }
+  function focus(r, c, dir) { const i = grid.querySelector(`input[data-k="${r},${c}"]`); if (i) { i._dir = dir; i.focus(); i.select(); } }
+  function move(r, c, dir, s) { const rr = dir === 'A' ? r : r + s, cc = dir === 'A' ? c + s : c; if (cells[rr + ',' + cc]) focus(rr, cc, dir); }
+  const across = pl.filter(p => p[3] === 'A'), down = pl.filter(p => p[3] === 'D');
+  const li = p => `<li><b>${starts[p[1] + ',' + p[2]]}.</b> ${CLUES[key][p[0]]} <small>(${p[0].length})</small></li>`;
+  $(clueId).innerHTML = `<h3>➡ Across</h3><ol>${across.map(li).join('')}</ol><h3>⬇ Down</h3><ol>${down.map(li).join('')}</ol>`;
+  cwCells[key] = grid;
+}
+buildCW('family', 'cwFamily', 'clFamily'); buildCW('food', 'cwFood', 'clFood');
+document.querySelectorAll('[data-cwcheck]').forEach(b => b.onclick = () => {
+  const k = b.dataset.cwcheck, ins = cwCells[k].querySelectorAll('input'); let ok = 0;
+  ins.forEach(i => { i.parentNode.classList.remove('ok', 'no'); if (i.value) { const g = i.value === i.dataset.a; i.parentNode.classList.add(g ? 'ok' : 'no'); if (g) ok++; } });
+  const fb = $(k === 'family' ? 'fbFamily' : 'fbFood');
+  if (ok === ins.length) { fb.innerHTML = '<span class="good">🏆 Fantastic! The crossword is complete!</span>'; star(5); }
+  else fb.innerHTML = `<span class="badtxt">${ok} / ${ins.length} letters correct.</span>`;
+});
+document.querySelectorAll('[data-cwhint]').forEach(b => b.onclick = () => {
+  const empty = [...cwCells[b.dataset.cwhint].querySelectorAll('input')].filter(i => i.value !== i.dataset.a);
+  if (empty.length) { const i = empty[Math.floor(Math.random() * empty.length)]; i.value = i.dataset.a; i.parentNode.classList.remove('no'); i.parentNode.classList.add('ok'); }
+});
+
+/* ===== GRAMMAR ===== */
+// Do / don't
+const DD = [['___ you like coffee?', 'Do'], ['I ___ eat meat. I\'m a vegetarian.', "don't"], ['Yes, I ___.', 'do'], ['No, I ___.', "don't"], ['___ they have children?', 'Do'], ['We ___ have a car.', "don't"], ['___ you live near here?', 'Do'], ['They ___ drink tea. They drink coffee.', "don't"], ['Do you speak French? Yes, I ___.', 'do'], ['___ we need a ticket?', 'Do'], ['I ___ watch TV. I read books.', "don't"], ['Do they like fish? No, they ___.', "don't"], ['What time ___ we arrive?', 'do'], ['Where ___ you work?', 'do']];
+let ddI = 0, streak = 0, best = 0, ddOrder = shuffle(DD), ddLock = false;
+function ddRender() { $('ddQ').textContent = ddOrder[ddI % ddOrder.length][0]; $('ddFb').textContent = ''; ddLock = false; }
+document.querySelectorAll('[data-dd]').forEach(b => b.onclick = () => {
+  if (ddLock) return;
+  const [q, a] = ddOrder[ddI % ddOrder.length];
+  if (b.dataset.dd === a) {
+    ddLock = true; streak++; best = Math.max(best, streak); star();
+    const full = q.replace('___', a); $('ddQ').textContent = full; $('ddFb').innerHTML = '<span class="good">✅ Correct!</span>'; say(full);
+    setTimeout(() => { ddI++; if (ddI % ddOrder.length === 0) ddOrder = shuffle(DD); ddRender(); }, 1100);
+  } else { streak = 0; $('ddFb').innerHTML = '<span class="badtxt">Oops! Try again.</span>'; b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 400); }
+  $('streak').textContent = streak; $('best').textContent = best;
+});
+ddRender();
+
+// sentence builder
+const SB = [['Do you live in a flat?', 'Bydlíš v bytě?'], ['I don\'t drink coffee.', 'Nepiju kávu.'], ['We have eggs for breakfast.', 'K snídani máme vejce.'], ['Do they like fish?', 'Mají rádi ryby?'], ['My sister\'s name is Eva.', 'Moje sestra se jmenuje Eva.'], ['Do you have children?', 'Máš děti?'], ['I don\'t eat meat.', 'Nejím maso.'], ['What time do we arrive?', 'V kolik přiletíme?'], ['Peter is my husband.', 'Petr je můj manžel.'], ['Do you want fish or pasta?', 'Chcete rybu, nebo těstoviny?']];
+let sbI = 0, sbOrder = shuffle(SB);
+function sbRender() {
+  const [en, cz] = sbOrder[sbI % sbOrder.length];
+  $('sbBar').style.width = ((sbI % sbOrder.length) / sbOrder.length * 100) + '%';
+  $('sbCz').textContent = '🇨🇿 ' + cz; $('sbTarget').innerHTML = ''; $('sbFb').textContent = ''; $('sbPool').innerHTML = '';
+  const words = en.replace(/[.?]$/, '').split(' ');
+  shuffle(words).forEach(w => {
+    const t = document.createElement('span'); t.className = 'tile'; t.textContent = w;
+    t.onclick = () => { if (t.parentNode.id === 'sbPool') { $('sbTarget').append(t); t.classList.add('inbox'); } else { $('sbPool').append(t); t.classList.remove('inbox'); } $('sbFb').textContent = ''; };
+    $('sbPool').append(t);
+  });
+}
+$('sbCheck').onclick = () => {
+  const [en] = sbOrder[sbI % sbOrder.length];
+  const got = [...$('sbTarget').children].map(t => t.textContent).join(' ');
+  if (norm(got) === norm(en)) { $('sbFb').innerHTML = '<span class="good">✅ ' + en + '</span>'; say(en); star(2); setTimeout(() => { sbI++; sbRender(); }, 1500); }
+  else { $('sbFb').innerHTML = '<span class="badtxt">Not yet – change the order 🙂</span>'; $('sbTarget').classList.add('shake'); setTimeout(() => $('sbTarget').classList.remove('shake'), 400); }
+};
+$('sbNext').onclick = () => { sbI++; sbRender(); };
+sbRender();
+
+// chat
+const CHAT = [
+  { them: 'Good morning! Can I see your passport and boarding pass, please?', who: 'Flight attendant', a: 'Yes, here you are.', o: ['Yes, here you are.', 'Yes, I do.', 'No, I don\'t live here.'] },
+  { them: 'Hi! I\'m Wendy. Do you live in New York?', who: 'Wendy', a: 'No, I don\'t. I live in Prague.', o: ['No, I don\'t. I live in Prague.', 'No, I not live.', 'Yes, I am.'] },
+  { them: 'Oh, nice! Do you have children?', who: 'Wendy', a: 'Yes, I do. I have a son.', o: ['Yes, I do. I have a son.', 'Yes, I have.', 'Yes, I does.'] },
+  { them: 'Do you want fish or pasta?', who: 'Flight attendant', a: 'Pasta for me, please.', o: ['Pasta for me, please.', 'I don\'t pasta.', 'Yes, please.'] },
+  { them: 'And to drink? Do you want tea or coffee?', who: 'Flight attendant', a: 'Coffee, please. I don\'t drink tea.', o: ['Coffee, please. I don\'t drink tea.', 'Coffee, please. I not drink tea.', 'Coffee, please. I doesn\'t drink tea.'] },
+  { them: 'Here you are. Enjoy your meal!', who: 'Flight attendant', a: 'Thank you. What time do we arrive?', o: ['Thank you. What time do we arrive?', 'Thank you. What time we arrive?', 'Thank you. When arrive we?'] },
+  { them: 'In 25 minutes. Have a good flight!', who: 'Flight attendant', a: 'Thank you!', o: ['Thank you!', 'Yes, I do!', 'You\'re welcome… no!'] }
+];
+let chI = 0;
+function bubble(txt, cls, who) { const b = document.createElement('div'); b.className = 'bub ' + cls; b.innerHTML = (who ? `<div class="who">${who}</div>` : '') + txt; $('chat').append(b); $('chat').scrollTop = 99999; }
+function chatStep() {
+  const o = $('chatOpts'); o.innerHTML = '';
+  if (chI >= CHAT.length) {
+    bubble('🎉 Great conversation! You finished the flight.', 'them', '✈️');
+    const b = document.createElement('button'); b.className = 'btn alt'; b.textContent = '↺ Start again';
+    b.onclick = () => { $('chat').innerHTML = ''; chI = 0; chatStep(); }; o.append(b); star(3); return;
+  }
+  const s = CHAT[chI]; bubble(s.them, 'them', s.who); say(s.them);
+  shuffle(s.o).forEach(t => {
+    const b = document.createElement('button'); b.className = 'opt'; b.textContent = t;
+    b.onclick = () => {
+      if (t === s.a) { bubble(t, 'me'); star(); chI++; setTimeout(chatStep, 700); o.innerHTML = ''; }
+      else { b.classList.add('wrong', 'shake'); }
+    };
+    o.append(b);
+  });
+}
+chatStep();
+
+// transform
+const TR = [['I drink tea. ➜ ➖', 'I don\'t drink tea.'], ['You live in London. ➜ ❓', 'Do you live in London?'], ['We have a dog. ➜ ➖', 'We don\'t have a dog.'], ['They eat meat. ➜ ❓', 'Do they eat meat?'], ['I don\'t like fish. ➜ ➕', 'I like fish.'], ['You speak English. ➜ ❓', 'Do you speak English?'], ['We need a new car. ➜ ➖', 'We don\'t need a new car.'], ['They work in a bank. ➜ ❓', 'Do they work in a bank?'], ['I watch TV. ➜ ➖', 'I don\'t watch TV.'], ['You have breakfast at home. ➜ ❓', 'Do you have breakfast at home?']];
+let trI = 0, trOrder = shuffle(TR);
+function trRender() { const t = trOrder[trI % trOrder.length]; $('trQ').textContent = t[0]; $('trIn').value = ''; $('trFb').textContent = ''; $('trBar').style.width = ((trI % trOrder.length) / trOrder.length * 100) + '%'; }
+function trCheck() {
+  const a = trOrder[trI % trOrder.length][1], v = $('trIn').value;
+  if (norm(v).replace('do not', "don't") === norm(a)) { $('trFb').innerHTML = '<span class="good">✅ ' + a + '</span>'; say(a); star(2); setTimeout(() => { trI++; trRender(); }, 1400); }
+  else $('trFb').innerHTML = '<span class="badtxt">Not quite. Check: do / don\'t and word order.</span>';
+}
+$('trCheck').onclick = trCheck; $('trIn').addEventListener('keydown', e => { if (e.key === 'Enter') trCheck(); });
+$('trShow').onclick = () => { const a = trOrder[trI % trOrder.length][1]; $('trFb').innerHTML = '👀 ' + a; say(a); };
+$('trNext').onclick = () => { trI++; trRender(); };
+trRender();
+
+quiz('hs', [
+  { q: 'My husband Peter … in a bank.', a: 'works', o: ['works', 'work', 'working'], full: 'My husband Peter works in a bank.' },
+  { q: 'My daughter Lily … chocolate.', a: 'likes', o: ['likes', 'like', 'is like'], full: 'My daughter Lily likes chocolate.' },
+  { q: 'My mother … drink coffee.', a: 'doesn\'t', o: ['doesn\'t', 'don\'t', 'isn\'t'], full: 'My mother doesn\'t drink coffee.' },
+  { q: '… your brother live in Prague?', a: 'Does', o: ['Does', 'Do', 'Is'], full: 'Does your brother live in Prague?' },
+  { q: 'My son James … football on TV.', a: 'watches', o: ['watches', 'watchs', 'watch'], full: 'My son James watches football on TV.' },
+  { q: 'Does your sister have children? Yes, she …', a: 'does', o: ['does', 'do', 'has'], full: 'Yes, she does.' },
+  { q: 'My father … to the gym.', a: 'goes', o: ['goes', 'gos', 'go'], full: 'My father goes to the gym.' },
+  { q: 'My grandmother … have a phone.', a: 'doesn\'t', o: ['doesn\'t', 'don\'t', 'not'], full: 'My grandmother doesn\'t have a phone.' }
+]);
+</script>
+</body>
+</html>
